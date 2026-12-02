@@ -60,5 +60,10 @@
     "neostandard": "0.13.0",
     "nodemon": "3.1.10",
     "vitest": "4.1.12"
+  },
+  "overrides": {
+    "hapi-pulse": {
+      "joi": "18.3.2"
+    }
   }
 }
