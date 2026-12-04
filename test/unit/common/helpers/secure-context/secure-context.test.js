@@ -1,6 +1,7 @@
 import { describe, test, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from 'vitest'
 import Hapi from '@hapi/hapi'
-import { secureContext } from '../../../../../src/common/helpers/secure-context/index.js'
+import tls from 'node:tls'
+import { secureContext, enableSecureContext } from '../../../../../src/common/helpers/secure-context/index.js'
 import { requestLogger } from '../../../../../src/common/helpers/logging/request-logger.js'
 import { config } from '../../../../../src/config/config.js'
 
@@ -112,6 +113,75 @@ describe('secureContext', () => {
       expect(server.logger.info).toHaveBeenCalledWith(
         'Could not find any TRUSTSTORE_ certificates'
       )
+    })
+  })
+
+  describe('enableSecureContext', () => {
+    const PROCESS_ENV = process.env
+
+    beforeEach(() => {
+      process.env = { ...PROCESS_ENV }
+      process.env.TRUSTSTORE_ONE = 'mock-trust-store-cert-one'
+      mockAddCACert.mockClear()
+    })
+
+    afterEach(() => {
+      config.set('isSecureContextEnabled', false)
+      process.env = PROCESS_ENV
+    })
+
+    test('Should return false when secure context is disabled', () => {
+      // arrange
+      config.set('isSecureContextEnabled', false)
+
+      // act
+      const enabled = enableSecureContext({ info: vi.fn() })
+
+      // assert
+      expect(enabled).toBe(false)
+    })
+
+    test('Should trust TRUSTSTORE_ certs without a server being created', () => {
+      // arrange
+      config.set('isSecureContextEnabled', true)
+
+      // act
+      const enabled = enableSecureContext({ info: vi.fn() })
+      tls.createSecureContext()
+
+      // assert
+      expect(enabled).toBe(true)
+      expect(mockAddCACert).toHaveBeenCalledTimes(1)
+    })
+
+    test('Should only add each cert once when enabled more than once', () => {
+      // arrange
+      config.set('isSecureContextEnabled', true)
+      enableSecureContext({ info: vi.fn() })
+      enableSecureContext({ info: vi.fn() })
+
+      // act
+      tls.createSecureContext()
+
+      // assert
+      expect(mockAddCACert).toHaveBeenCalledTimes(1)
+    })
+
+    test('Should log through the most recent logger when no certs are found', () => {
+      // arrange
+      delete process.env.TRUSTSTORE_ONE
+      config.set('isSecureContextEnabled', true)
+      const firstLogger = { info: vi.fn() }
+      const latestLogger = { info: vi.fn() }
+      enableSecureContext(firstLogger)
+      enableSecureContext(latestLogger)
+
+      // act
+      tls.createSecureContext()
+
+      // assert
+      expect(firstLogger.info).not.toHaveBeenCalled()
+      expect(latestLogger.info).toHaveBeenCalledWith('Could not find any TRUSTSTORE_ certificates')
     })
   })
 })

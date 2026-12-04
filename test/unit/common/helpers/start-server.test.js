@@ -61,6 +61,7 @@ describe('startServer', () => {
   let hapiServerSpy
   let startServerImport
   let createServerImport
+  let enableSecureContextSpy
 
   beforeAll(async () => {
     process.env = { ...PROCESS_ENV }
@@ -71,7 +72,12 @@ describe('startServer', () => {
       '../../../../src/common/helpers/start-server.js'
     )
 
+    const secureContextImport = await import(
+      '../../../../src/common/helpers/secure-context/secure-context.js'
+    )
+
     createServerSpy = vi.spyOn(createServerImport, 'createServer')
+    enableSecureContextSpy = vi.spyOn(secureContextImport, 'enableSecureContext')
     hapiServerSpy = vi.spyOn(Hapi, 'server')
   })
 
@@ -92,6 +98,9 @@ describe('startServer', () => {
 
       // assert
       expect(mockRunHealthChecks).toHaveBeenCalledTimes(1)
+      // the mongodb health check connects over tls, so the truststore must be loaded first
+      expect(enableSecureContextSpy.mock.invocationCallOrder[0])
+        .toBeLessThan(mockRunHealthChecks.mock.invocationCallOrder[0])
       expect(mockRunHealthChecks.mock.invocationCallOrder[0])
         .toBeLessThan(createServerSpy.mock.invocationCallOrder[0])
       expect(createServerSpy).toHaveBeenCalled()
