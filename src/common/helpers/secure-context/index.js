@@ -1,1 +1,1 @@
-export { secureContext } from './secure-context.js'
+export { secureContext, enableSecureContext } from './secure-context.js'
