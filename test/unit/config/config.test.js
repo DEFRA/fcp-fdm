@@ -99,6 +99,25 @@ describe('config', () => {
     await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow()
   })
 
+  test('should default entra jwks timeout to 10 seconds', async () => {
+    // act
+    const { config } = await import('../../../src/config/config.js')
+
+    // assert
+    expect(config.get('auth.jwksTimeoutMs')).toBe(10000)
+  })
+
+  test('should return entra jwks timeout from environment variable', async () => {
+    // arrange
+    process.env.AUTH_JWKS_TIMEOUT_MS = '3000'
+
+    // act
+    const { config } = await import('../../../src/config/config.js')
+
+    // assert
+    expect(config.get('auth.jwksTimeoutMs')).toBe(3000)
+  })
+
   test('should return service name with default value', async () => {
     const { config } = await import('../../../src/config/config.js')
     expect(config.get('serviceName')).toBe('fcp-fdm')
