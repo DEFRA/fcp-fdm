@@ -1,8 +1,9 @@
 import { createLogger } from '../logging/logger.js'
+import { healthCheck as entra } from './entra.js'
 import { healthCheck as mongo } from './mongo.js'
 import { healthCheck as sqs } from './sqs.js'
 
-const healthChecks = [mongo, sqs]
+const healthChecks = [mongo, sqs, entra]
 
 /**
  * runs all registered startup health checks.

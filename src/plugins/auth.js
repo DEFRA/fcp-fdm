@@ -3,6 +3,8 @@ import { config } from '../config/config.js'
 const tenant = config.get('auth.tenant')
 const allowedGroupIds = config.get('auth.allowedGroupIds') || []
 
+export const jwksUri = `https://login.microsoftonline.com/${tenant}/discovery/v2.0/keys`
+
 export const auth = {
   plugin: {
     name: 'auth',
@@ -20,7 +22,7 @@ export const auth = {
 function getAuthOptions () {
   return {
     keys: {
-      uri: `https://login.microsoftonline.com/${tenant}/discovery/v2.0/keys`
+      uri: jwksUri
     },
     verify: {
       aud: false,

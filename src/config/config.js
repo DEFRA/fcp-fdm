@@ -262,6 +262,12 @@ const config = convict({
       nullable: true,
       env: 'AUTH_TENANT_ID'
     },
+    jwksTimeoutMs: {
+      doc: 'How long the startup health check waits for the Entra JWKS endpoint, in milliseconds',
+      format: 'nat',
+      default: 10000,
+      env: 'AUTH_JWKS_TIMEOUT_MS'
+    },
     allowedGroupIds: {
       doc: 'Security Group object IDs allowed to access the API, comma separated',
       format: 'security-group-array',

@@ -420,7 +420,8 @@ In CDP all outbound traffic must go through a Squid proxy. The service uses Node
 MongoDB and Floci sit on an internal network with no route out, so any request that bypasses the proxy fails rather 
 than silently succeeding.
 
-The service fetches the JWKS keys on startup (`@hapi/jwt` cache warmup) and exits if startup fails. 
+The service fetches the JWKS keys twice on startup, and exits if either fails: once in the Entra startup health check
+(using `fetch`, which Node.js proxies natively) and once in the `@hapi/jwt` cache warmup (using Wreck).
 `npm run docker:test:proxy` starts the service and waits for its `/health` healthcheck, so it passes only if the JWKS 
 lookup succeeded through the proxy. On failure the service logs are printed, and the stack is torn down either way.
 
@@ -486,6 +487,7 @@ The FODS service can be configured using the following environment variables:
 |----------|-------------|---------|----------|
 | `AUTH_ENABLED` | Enable authentication | `true` | No |
 | `AUTH_TENANT_ID` | Microsoft Entra ID tenant ID | `null` | If Auth Enabled |
+| `AUTH_JWKS_TIMEOUT_MS` | How long the startup health check waits for the Entra JWKS endpoint (ms) | `10000` | No |
 | `AUTH_ALLOWED_GROUP_IDS` | Comma-separated allowed security group IDs | `null` | If Auth Enabled |
 
 ## Using FODS in Your Docker Compose
