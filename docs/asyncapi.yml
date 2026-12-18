@@ -1,11 +1,11 @@
-asyncapi: "3.0.0"
+asyncapi: '3.0.0'
 info:
   title: FCP Farming Operation Data Store (FODS)
   version: 1.3.0
   description: |
     The FODS service consumes events from FCP services via AWS SQS to build
     a farming operation data store to support data exchange via the Data Access Layer (DAL).
-    
+
     Events from various sources are consumed from the `fcp_fdm_events` SQS queue.
   license:
     name: Open Government Licence v3.0
@@ -117,15 +117,15 @@ components:
       summary: CloudEvent for message lifecycle events from fcp-sfd-comms
       description: |
         Message events from the Single Front Door Comms service.
-        
+
         These events follow the CloudEvents 1.0 specification and track the lifecycle
         of communications including received, sending, delivered, retry, failure,
         and retry.expired states.
-        
+
         **Processing:**
         - Events are validated for required CloudEvents fields and message-specific data
         - Aggregated by `correlationId` to track message lifecycle across multiple events
-        
+
         **Event Types:** All events with type prefix `uk.gov.fcp.sfd.notification.*`
       contentType: application/json
       payload:
@@ -134,21 +134,21 @@ components:
         - name: receivedEvent
           summary: Message received event
           payload:
-            specversion: "1.0"
-            type: "uk.gov.fcp.sfd.notification.received"
-            source: "fcp-sfd-comms"
-            id: "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
-            time: "2026-01-13T10:30:00Z"
-            subject: "Message notification"
-            datacontenttype: "application/json"
+            specversion: '1.0'
+            type: 'uk.gov.fcp.sfd.notification.received'
+            source: 'fcp-sfd-comms'
+            id: 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'
+            time: '2026-01-13T10:30:00Z'
+            subject: 'Message notification'
+            datacontenttype: 'application/json'
             data:
-              correlationId: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
-              recipient: "farmer@example.com"
+              correlationId: 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
+              recipient: 'farmer@example.com'
               crn: 9234567890
               sbi: 823456789
               content:
-                subject: "Your application update"
-                body: "Your application has been received"
+                subject: 'Your application update'
+                body: 'Your application has been received'
 
     DocumentEvent:
       name: DocumentEvent
@@ -156,14 +156,14 @@ components:
       summary: CloudEvent for document lifecycle events from fcp-sfd-object-processor
       description: |
         Document events from the Single Front Door Object Processor service.
-        
+
         These events follow the CloudEvents 1.0 specification and track the lifecycle
         of documents including uploaded and deleted states.
-        
+
         **Processing:**
         - Events are validated for required CloudEvents fields and document-specific data
         - Aggregated by `correlationId` and `fileId` to track document lifecycle across multiple events
-        
+
         **Event Types:** All events with type prefix `uk.gov.fcp.sfd.document.*`
       contentType: application/json
       payload:
@@ -172,36 +172,36 @@ components:
         - name: uploadedEvent
           summary: Document uploaded event
           payload:
-            specversion: "1.0"
-            type: "uk.gov.fcp.sfd.document.uploaded"
-            source: "fcp-sfd-object-processor"
-            id: "650e8400-e29b-41d4-a716-446655440001"
-            time: "2026-01-13T14:48:01Z"
-            subject: "Document upload"
-            datacontenttype: "application/json"
+            specversion: '1.0'
+            type: 'uk.gov.fcp.sfd.document.uploaded'
+            source: 'fcp-sfd-object-processor'
+            id: '650e8400-e29b-41d4-a716-446655440001'
+            time: '2026-01-13T14:48:01Z'
+            subject: 'Document upload'
+            datacontenttype: 'application/json'
             data:
-              correlationId: "89389915-7275-457a-b8ca-8bf206b2e67b"
+              correlationId: '89389915-7275-457a-b8ca-8bf206b2e67b'
               crn: 9234567890
               sbi: 823456789
               file:
-                fileId: "file-123"
-                fileName: "document.pdf"
-                contentType: "application/pdf"
-                url: "https://example.com/document.pdf"
+                fileId: 'file-123'
+                fileName: 'document.pdf'
+                contentType: 'application/pdf'
+                url: 'https://example.com/document.pdf'
     CRMEvent:
       name: CRMEvent
       title: CRM Event
       summary: CloudEvent for CRM case lifecycle events from fcp-sfd-crm
       description: |
         CRM events from the FCP CRM service.
-        
+
         These events follow the CloudEvents 1.0 specification and track the lifecycle
         of CRM cases including created and updated states.
-        
+
         **Processing:**
         - Events are validated for required CloudEvents fields and CRM-specific data
         - Aggregated by `correlationId` and `caseId` to track CRM case lifecycle across multiple events
-        
+
         **Event Types:** All events with type prefix `uk.gov.fcp.sfd.crm.*`
       contentType: application/json
       payload:
@@ -210,60 +210,60 @@ components:
         - name: caseCreatedEvent
           summary: CRM case created event
           payload:
-            specversion: "1.0"
-            type: "uk.gov.fcp.sfd.crm.case.created"
-            source: "fcp-sfd-crm"
-            id: "750e8400-e29b-41d4-a716-446655440001"
-            time: "2026-01-13T14:48:01Z"
-            subject: "CRM case created"
-            datacontenttype: "application/json"
+            specversion: '1.0'
+            type: 'uk.gov.fcp.sfd.crm.case.created'
+            source: 'fcp-sfd-crm'
+            id: '750e8400-e29b-41d4-a716-446655440001'
+            time: '2026-01-13T14:48:01Z'
+            subject: 'CRM case created'
+            datacontenttype: 'application/json'
             data:
-              correlationId: "99389915-7275-457a-b8ca-8bf206b2e67b"
+              correlationId: '99389915-7275-457a-b8ca-8bf206b2e67b'
               crn: 9234567890
               sbi: 823456789
-              caseId: "case-123"
-              caseType: "DOCUMENT_UPLOAD"
+              caseId: 'case-123'
+              caseType: 'DOCUMENT_UPLOAD'
               onlineSubmissionActivities:
-                - id: "ols-activity-001"
-                  fileId: "file-123"
-                  time: "2026-01-13T14:48:00Z"
+                - id: 'ols-activity-001'
+                  fileId: 'file-123'
+                  time: '2026-01-13T14:48:00Z'
         - name: caseUpdatedEvent
           summary: CRM case updated event
           payload:
-            specversion: "1.0"
-            type: "uk.gov.fcp.sfd.crm.case.updated"
-            source: "fcp-sfd-crm"
-            id: "750e8400-e29b-41d4-a716-446655440002"
-            time: "2026-01-13T14:50:01Z"
-            subject: "CRM case updated"
-            datacontenttype: "application/json"
+            specversion: '1.0'
+            type: 'uk.gov.fcp.sfd.crm.case.updated'
+            source: 'fcp-sfd-crm'
+            id: '750e8400-e29b-41d4-a716-446655440002'
+            time: '2026-01-13T14:50:01Z'
+            subject: 'CRM case updated'
+            datacontenttype: 'application/json'
             data:
-              correlationId: "99389915-7275-457a-b8ca-8bf206b2e67b"
+              correlationId: '99389915-7275-457a-b8ca-8bf206b2e67b'
               crn: 9234567890
               sbi: 823456789
-              caseId: "case-123"
-              caseType: "DOCUMENT_UPLOAD"
+              caseId: 'case-123'
+              caseType: 'DOCUMENT_UPLOAD'
               onlineSubmissionActivities:
-                - id: "ols-activity-001"
-                  fileId: "file-123"
-                  time: "2026-01-13T14:48:00Z"
-                - id: "ols-activity-002"
-                  fileId: "file-456"
-                  time: "2026-01-13T14:49:00Z"
+                - id: 'ols-activity-001'
+                  fileId: 'file-123'
+                  time: '2026-01-13T14:48:00Z'
+                - id: 'ols-activity-002'
+                  fileId: 'file-456'
+                  time: '2026-01-13T14:49:00Z'
     PaymentEvent:
       name: PaymentEvent
       title: Payment Event
       summary: CloudEvent for payment lifecycle events from Payment Hub
       description: |
         Payment events from the Payment Hub service.
-        
+
         These events follow the CloudEvents 1.0 specification and track the lifecycle
         of payments including initiated, processed, completed, failed, and refunded states.
-        
+
         **Processing:**
         - Events are validated for required CloudEvents fields and payment-specific data
         - Aggregated by `correlationId` to track payment lifecycle across multiple events
-        
+
         **Event Types:** All events with type prefix `uk.gov.defra.ffc.pay.payment.*`
       contentType: application/json
       payload:
@@ -272,18 +272,18 @@ components:
         - name: paymentEnrichedEvent
           summary: Payment enriched event
           payload:
-            specversion: "1.0"
-            type: "uk.gov.defra.ffc.pay.payment.enriched"
-            source: "ffc-pay-enrichment"
-            id: "123e4567-e89b-12d3-a456-426655440000"
-            time: "2020-01-01T12:00:00Z"
-            subject: "Payment request enriched"
-            datacontenttype: "text/json"
+            specversion: '1.0'
+            type: 'uk.gov.defra.ffc.pay.payment.enriched'
+            source: 'ffc-pay-enrichment'
+            id: '123e4567-e89b-12d3-a456-426655440000'
+            time: '2020-01-01T12:00:00Z'
+            subject: 'Payment request enriched'
+            datacontenttype: 'text/json'
             data:
               frn: 9234567890
               schemeId: 1
-              correlationId: "123e4567-e89b-12d3-a456-426655440000"
-              invoiceNumber: "S1234567S1234567V001"
+              correlationId: '123e4567-e89b-12d3-a456-426655440000'
+              invoiceNumber: 'S1234567S1234567V001'
 
   schemas:
     MessageEventPayload:
@@ -299,24 +299,24 @@ components:
       properties:
         specversion:
           type: string
-          const: "1.0"
+          const: '1.0'
           description: CloudEvents specification version
         type:
           type: string
           pattern: "^uk\\.gov\\.fcp\\.sfd\\.notification\\."
           description: Event type identifier
           examples:
-            - "uk.gov.fcp.sfd.notification.received"
-            - "uk.gov.fcp.sfd.notification.sending"
-            - "uk.gov.fcp.sfd.notification.delivered"
-            - "uk.gov.fcp.sfd.notification.failure.validation"
-            - "uk.gov.fcp.sfd.notification.retry"
-            - "uk.gov.fcp.sfd.notification.retry.expired"
+            - 'uk.gov.fcp.sfd.notification.received'
+            - 'uk.gov.fcp.sfd.notification.sending'
+            - 'uk.gov.fcp.sfd.notification.delivered'
+            - 'uk.gov.fcp.sfd.notification.failure.validation'
+            - 'uk.gov.fcp.sfd.notification.retry'
+            - 'uk.gov.fcp.sfd.notification.retry.expired'
         source:
           type: string
           description: Source service identifier
           examples:
-            - "fcp-sfd-comms"
+            - 'fcp-sfd-comms'
         id:
           type: string
           format: uuid
@@ -331,7 +331,7 @@ components:
         datacontenttype:
           type: string
           description: Content type of the data payload
-          default: "application/json"
+          default: 'application/json'
         data:
           $ref: '#/components/schemas/MessageEventData'
 
@@ -383,20 +383,20 @@ components:
       properties:
         specversion:
           type: string
-          const: "1.0"
+          const: '1.0'
           description: CloudEvents specification version
         type:
           type: string
           pattern: "^uk\\.gov\\.fcp\\.sfd\\.document\\."
           description: Event type identifier
           examples:
-            - "uk.gov.fcp.sfd.document.uploaded"
-            - "uk.gov.fcp.sfd.document.deleted"
+            - 'uk.gov.fcp.sfd.document.uploaded'
+            - 'uk.gov.fcp.sfd.document.deleted'
         source:
           type: string
           description: Source service identifier
           examples:
-            - "fcp-sfd-object-processor"
+            - 'fcp-sfd-object-processor'
         id:
           type: string
           format: uuid
@@ -411,7 +411,7 @@ components:
         datacontenttype:
           type: string
           description: Content type of the data payload
-          default: "application/json"
+          default: 'application/json'
         data:
           $ref: '#/components/schemas/DocumentEventData'
 
@@ -457,9 +457,9 @@ components:
               type: string
               description: MIME type of the file
               examples:
-                - "application/pdf"
-                - "image/jpeg"
-                - "application/msword"
+                - 'application/pdf'
+                - 'image/jpeg'
+                - 'application/msword'
             url:
               type: string
               format: uri
@@ -478,20 +478,20 @@ components:
       properties:
         specversion:
           type: string
-          const: "1.0"
+          const: '1.0'
           description: CloudEvents specification version
         type:
           type: string
           pattern: "^uk\\.gov\\.fcp\\.sfd\\.crm\\."
           description: Event type identifier
           examples:
-            - "uk.gov.fcp.sfd.crm.case.created"
-            - "uk.gov.fcp.sfd.crm.case.updated"
+            - 'uk.gov.fcp.sfd.crm.case.created'
+            - 'uk.gov.fcp.sfd.crm.case.updated'
         source:
           type: string
           description: Source service identifier
           examples:
-            - "fcp-sfd-crm"
+            - 'fcp-sfd-crm'
         id:
           type: string
           format: uuid
@@ -506,7 +506,7 @@ components:
         datacontenttype:
           type: string
           description: Content type of the data payload
-          default: "application/json"
+          default: 'application/json'
         data:
           $ref: '#/components/schemas/CRMEventData'
 
@@ -541,9 +541,9 @@ components:
           type: string
           description: Type of CRM case
           examples:
-            - "DOCUMENT_UPLOAD"
-            - "QUERY"
-            - "COMPLAINT"
+            - 'DOCUMENT_UPLOAD'
+            - 'QUERY'
+            - 'COMPLAINT'
         onlineSubmissionActivities:
           type: array
           description: List of OLS activities associated with the case
@@ -580,23 +580,23 @@ components:
       properties:
         specversion:
           type: string
-          const: "1.0"
+          const: '1.0'
           description: CloudEvents specification version
         type:
           type: string
           pattern: "^uk\\.gov\\.defra\\.ffc\\.pay\\.payment\\."
           description: Event type identifier
           examples:
-            - "uk.gov.defra.ffc.pay.payment.enriched"
-            - "uk.gov.defra.ffc.pay.payment.processed"
-            - "uk.gov.defra.ffc.pay.payment.submitted"
-            - "uk.gov.defra.ffc.pay.payment.settled"
+            - 'uk.gov.defra.ffc.pay.payment.enriched'
+            - 'uk.gov.defra.ffc.pay.payment.processed'
+            - 'uk.gov.defra.ffc.pay.payment.submitted'
+            - 'uk.gov.defra.ffc.pay.payment.settled'
         source:
           type: string
           description: Source service identifier
           examples:
-            - "ffc-pay-enrichment"
-            - "ffc-pay-processing"
+            - 'ffc-pay-enrichment'
+            - 'ffc-pay-processing'
         id:
           type: string
           format: uuid
@@ -611,7 +611,7 @@ components:
         datacontenttype:
           type: string
           description: Content type of the data payload
-          default: "application/json"
+          default: 'application/json'
         data:
           $ref: '#/components/schemas/PaymentEventData'
 
@@ -641,4 +641,4 @@ components:
         invoiceNumber:
           type: string
           description: Invoice number
-          example: "S1234567S1234567V001"
+          example: 'S1234567S1234567V001'
