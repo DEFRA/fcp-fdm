@@ -65,7 +65,6 @@ FODS subscribes to events across the FCP ecosystem via an AWS SQS queue. These e
 - [Licence](#licence)
   - [About The Licence](#about-the-licence)
 
-
 ## Architecture Overview
 
 The FODS service follows an event-driven architecture pattern with the following key components:
@@ -78,13 +77,13 @@ graph TB
         CRM[FCP CRM]
         FUTURE[Future Event Sources]
     end
-    
+
     subgraph "AWS Infrastructure"
         SNS[SNS Topic]
         SQS[SQS Queue: fcp_fdm_events]
         DLQ[Dead Letter Queue: fcp_fdm_events-deadletter]
     end
-    
+
     subgraph "FODS Service"
         POLLER[Event Poller]
         CONSUMER[SQS Consumer]
@@ -93,20 +92,20 @@ graph TB
         SAVER[Event Saver]
         API[REST API]
     end
-    
+
     subgraph "Data Storage"
         MONGO[(MongoDB)]
         EVENTS[events collection]
         MESSAGES[messages collection]
     end
-    
+
     COMMS -->|Publish Events| SNS
     DOC -->|Publish Events| SNS
     CRM -->|Publish Events| SNS
     FUTURE -->|Publish Events| SNS
     SNS -->|Route to Queue| SQS
     SQS -->|Failed Messages| DLQ
-    
+
     POLLER -->|Poll Messages| SQS
     SQS -->|Return Batch| CONSUMER
     CONSUMER -->|Process Each| PROCESSOR
@@ -114,14 +113,13 @@ graph TB
     VALIDATOR -->|Save Valid Events| SAVER
     SAVER -->|Store Events| EVENTS
     SAVER -->|Aggregate Messages| MESSAGES
-    
+
     API -->|Query Data| MONGO
-    
+
     style SQS fill:#e1f5fe
     style DLQ fill:#ffecb3
     style MONGO fill:#e8f5e8
 ```
-
 
 ## Event Processing Pipeline
 
@@ -144,16 +142,16 @@ sequenceDiagram
     participant Saver as Event Saver
     participant Mongo as MongoDB
     participant DLQ as Dead Letter Queue
-    
+
     loop Every polling interval
         Poller->>SQS: Poll for messages (max 10)
         SQS->>Consumer: Return message batch
-        
+
         loop For each message
             Consumer->>Parser: Parse SQS message body
             Parser->>Typer: Extract event type
             Typer->>Validator: Validate against schema
-            
+
             alt Validation Success
                 Validator->>Saver: Save valid event
                 Saver->>Mongo: Store in events collection
@@ -290,6 +288,7 @@ node ./scripts/send-events.js streams.documentUploadedAndDeleted
 Use the CDP terminal for your target environment. The AWS CLI is already installed and configured.
 
 1. Create a test message file (SNS-wrapped CloudEvent format):
+
    ```bash
    cat > test-message.json << 'EOF'
    {
@@ -346,16 +345,16 @@ Once setup is complete, perform the following steps to successfully authenticate
 sequenceDiagram
     participant Client
     participant Entra
-    participant FODS 
+    participant FODS
     participant JWKS as JWKS Endpoint
-    
+
     Note over Client,JWKS: Pre-requisite: App Registration & Security Group Setup
-    
+
     Client->>Entra: 1. Authenticate with App Registration
     Entra->>Client: 2. Return JWT Token (with security groups)
-    
+
     Client->>FODS: 3. API Request with Bearer token
-    
+
     rect rgb(240, 248, 255)
         Note over FODS,JWKS: Token Validation Process
         FODS->>JWKS: 4. Fetch public keys for signature verification
@@ -363,7 +362,7 @@ sequenceDiagram
         FODS->>FODS: 6. Verify token signature & claims
         FODS->>FODS: 7. Check security groups against allowed list
     end
-    
+
     alt Valid Token & Authorized Groups
         FODS->>Client: 8a. API Response (200 OK)
     else Invalid Token or Unauthorized
@@ -412,17 +411,17 @@ npm run docker:test:proxy
 
 ### Outbound Proxy Tests
 
-In CDP all outbound traffic must go through a Squid proxy. The service uses Node.js native proxy support 
-(`NODE_USE_ENV_PROXY`), which only applies to the global HTTP agents. `@hapi/jwt` fetches the Entra JWKS keys using 
+In CDP all outbound traffic must go through a Squid proxy. The service uses Node.js native proxy support
+(`NODE_USE_ENV_PROXY`), which only applies to the global HTTP agents. `@hapi/jwt` fetches the Entra JWKS keys using
 `@hapi/wreck`, which creates its own agents, so `setupProxy()` points Wreck at the global agents.
 
 `compose.proxy.yml` extends the test setup with a Squid proxy (configured by `test/proxy/squid.conf`). The service,
-MongoDB and Floci sit on an internal network with no route out, so any request that bypasses the proxy fails rather 
+MongoDB and Floci sit on an internal network with no route out, so any request that bypasses the proxy fails rather
 than silently succeeding.
 
 The service fetches the JWKS keys twice on startup, and exits if either fails: once in the Entra startup health check
 (using `fetch`, which Node.js proxies natively) and once in the `@hapi/jwt` cache warmup (using Wreck).
-`npm run docker:test:proxy` starts the service and waits for its `/health` healthcheck, so it passes only if the JWKS 
+`npm run docker:test:proxy` starts the service and waits for its `/health` healthcheck, so it passes only if the JWKS
 lookup succeeded through the proxy. On failure the service logs are printed, and the stack is torn down either way.
 
 ## Environment Variables
@@ -433,62 +432,62 @@ The FODS service can be configured using the following environment variables:
 
 ### Core Service
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `NODE_ENV` | Runtime environment (`development`, `test`, `production`) | - | No |
-| `HOST` | IP address to bind the service | `0.0.0.0` | No |
-| `PORT` | Port number to bind the service | `3000` | No |
-| `SERVICE_VERSION` | Service version (injected in CDP environments) | `null` | No |
-| `ENVIRONMENT` | CDP environment name | `local` | No |
+| Variable          | Description                                               | Default   | Required |
+| ----------------- | --------------------------------------------------------- | --------- | -------- |
+| `NODE_ENV`        | Runtime environment (`development`, `test`, `production`) | -         | No       |
+| `HOST`            | IP address to bind the service                            | `0.0.0.0` | No       |
+| `PORT`            | Port number to bind the service                           | `3000`    | No       |
+| `SERVICE_VERSION` | Service version (injected in CDP environments)            | `null`    | No       |
+| `ENVIRONMENT`     | CDP environment name                                      | `local`   | No       |
 
 ### AWS
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `AWS_REGION` | AWS region for services | `eu-west-2` | No |
-| `AWS_ENDPOINT_URL` | AWS endpoint URL (for local AWS emulation) | `null` | No |
-| `AWS_ACCESS_KEY_ID` | AWS access key ID | `null` | No |
-| `AWS_SECRET_ACCESS_KEY` | AWS secret access key | `null` | No |
-| `AWS_SQS_QUEUE_URL` | SQS queue URL for event consumption | `null` | Yes |
+| Variable                | Description                                | Default     | Required |
+| ----------------------- | ------------------------------------------ | ----------- | -------- |
+| `AWS_REGION`            | AWS region for services                    | `eu-west-2` | No       |
+| `AWS_ENDPOINT_URL`      | AWS endpoint URL (for local AWS emulation) | `null`      | No       |
+| `AWS_ACCESS_KEY_ID`     | AWS access key ID                          | `null`      | No       |
+| `AWS_SECRET_ACCESS_KEY` | AWS secret access key                      | `null`      | No       |
+| `AWS_SQS_QUEUE_URL`     | SQS queue URL for event consumption        | `null`      | Yes      |
 
 ### MongoDB
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `MONGO_URI` | MongoDB connection URI | `mongodb://127.0.0.1:27017/` | No |
-| `MONGO_DATABASE` | MongoDB database name | `fcp-fdm` | No |
-| `MONGO_RETRY_WRITES` | Enable MongoDB write retries | `null` | No |
-| `MONGO_READ_PREFERENCE` | MongoDB read preference | `null` | No |
-| `DATA_GLOBAL_TTL` | Global TTL for data in seconds | `null` | No |
-| `DATA_ENABLED` | Enable/disable data persistence | `true`| No |
+| Variable                | Description                     | Default                      | Required |
+| ----------------------- | ------------------------------- | ---------------------------- | -------- |
+| `MONGO_URI`             | MongoDB connection URI          | `mongodb://127.0.0.1:27017/` | No       |
+| `MONGO_DATABASE`        | MongoDB database name           | `fcp-fdm`                    | No       |
+| `MONGO_RETRY_WRITES`    | Enable MongoDB write retries    | `null`                       | No       |
+| `MONGO_READ_PREFERENCE` | MongoDB read preference         | `null`                       | No       |
+| `DATA_GLOBAL_TTL`       | Global TTL for data in seconds  | `null`                       | No       |
+| `DATA_ENABLED`          | Enable/disable data persistence | `true`                       | No       |
 
 ### Logging
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `LOG_ENABLED` | Enable/disable logging | `true` (false in test) | No |
-| `LOG_LEVEL` | Logging level | `info` | No |
-| `LOG_FORMAT` | Log output format (`ecs`, `pino-pretty`) | `ecs` (prod), `pino-pretty` (dev) | No |
+| Variable      | Description                              | Default                           | Required |
+| ------------- | ---------------------------------------- | --------------------------------- | -------- |
+| `LOG_ENABLED` | Enable/disable logging                   | `true` (false in test)            | No       |
+| `LOG_LEVEL`   | Logging level                            | `info`                            | No       |
+| `LOG_FORMAT`  | Log output format (`ecs`, `pino-pretty`) | `ecs` (prod), `pino-pretty` (dev) | No       |
 
 ### Security and Performance
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `NODE_USE_ENV_PROXY` | Enable Node.js native proxy support for `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY`, must be `1` (set via cdp-app-config) | unset | Yes, in CDP environments |
-| `HTTPS_PROXY` | Outbound proxy URL for HTTPS requests (set via cdp-app-config) | unset | Yes, in CDP environments |
-| `NO_PROXY` | Hosts that bypass the outbound proxy, e.g. SQS (set via cdp-app-config) | unset | Yes, in CDP environments |
-| `ENABLE_SECURE_CONTEXT` | Enable secure context | `true` (prod), `false` (dev) | No |
-| `ENABLE_METRICS` | Enable metrics reporting | `true` (prod), `false` (dev) | No |
-| `TRACING_HEADER` | CDP tracing header name | `x-cdp-request-id` | No |
+| Variable                | Description                                                                                                         | Default                      | Required                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------ |
+| `NODE_USE_ENV_PROXY`    | Enable Node.js native proxy support for `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY`, must be `1` (set via cdp-app-config) | unset                        | Yes, in CDP environments |
+| `HTTPS_PROXY`           | Outbound proxy URL for HTTPS requests (set via cdp-app-config)                                                      | unset                        | Yes, in CDP environments |
+| `NO_PROXY`              | Hosts that bypass the outbound proxy, e.g. SQS (set via cdp-app-config)                                             | unset                        | Yes, in CDP environments |
+| `ENABLE_SECURE_CONTEXT` | Enable secure context                                                                                               | `true` (prod), `false` (dev) | No                       |
+| `ENABLE_METRICS`        | Enable metrics reporting                                                                                            | `true` (prod), `false` (dev) | No                       |
+| `TRACING_HEADER`        | CDP tracing header name                                                                                             | `x-cdp-request-id`           | No                       |
 
 ### Authentication
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `AUTH_ENABLED` | Enable authentication | `true` | No |
-| `AUTH_TENANT_ID` | Microsoft Entra ID tenant ID | `null` | If Auth Enabled |
-| `AUTH_JWKS_TIMEOUT_MS` | How long the startup health check waits for the Entra JWKS endpoint (ms) | `10000` | No |
-| `AUTH_ALLOWED_GROUP_IDS` | Comma-separated allowed security group IDs | `null` | If Auth Enabled |
+| Variable                 | Description                                                              | Default | Required        |
+| ------------------------ | ------------------------------------------------------------------------ | ------- | --------------- |
+| `AUTH_ENABLED`           | Enable authentication                                                    | `true`  | No              |
+| `AUTH_TENANT_ID`         | Microsoft Entra ID tenant ID                                             | `null`  | If Auth Enabled |
+| `AUTH_JWKS_TIMEOUT_MS`   | How long the startup health check waits for the Entra JWKS endpoint (ms) | `10000` | No              |
+| `AUTH_ALLOWED_GROUP_IDS` | Comma-separated allowed security group IDs                               | `null`  | If Auth Enabled |
 
 ## Using FODS in Your Docker Compose
 
@@ -509,7 +508,7 @@ Add this to your `docker-compose.yml`:
 ```yaml
 services:
   # Your existing services...
-  
+
   fcp-fdm:
     image: defradigital/fcp-fdm:latest  # Or specific version tag
     depends_on:
@@ -598,6 +597,7 @@ Copy or reference the Floci setup script from the `fcp-fdm` repository at [`floc
 ### Accessing the Service
 
 Once running, the FODS service will be available at:
+
 - **API**: `http://localhost:3000`
 - **Health Check**: `http://localhost:3000/health`
 

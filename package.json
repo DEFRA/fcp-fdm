@@ -10,8 +10,8 @@
     "docker:build": "docker compose build",
     "docker:dev": "docker compose up",
     "git:pre-commit-hook": "npm run lint:fix",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "eslint . && npm run format:check",
+    "lint:fix": "eslint . --fix && npm run format",
     "postinstall": "npm run setup:husky",
     "server:debug": "nodemon --inspect-brk --ext js,json --legacy-watch ./src",
     "server:watch": "nodemon --inspect --ext js,json --legacy-watch ./src",
@@ -22,7 +22,9 @@
     "docker:test": "npm run lint && mkdir -p -m 755 coverage 2>/dev/null || true && docker compose -p fcp-fdm-test down -v && docker compose -f compose.yml -f compose.test.yml run --build --rm fcp-fdm",
     "docker:test:watch": "docker compose -p fcp-fdm-test down -v && docker compose -f compose.yml -f compose.test.yml -f compose.test.watch.yml run --build --rm fcp-fdm",
     "docker:test:proxy": "./scripts/test-proxy.sh",
-    "check:synthetic-ids": "sfd-id-check --staged"
+    "check:synthetic-ids": "sfd-id-check --staged",
+    "format": "prettier --log-level warn --write .",
+    "format:check": "prettier --check ."
   },
   "author": "Defra DDTS",
   "contributors": [
@@ -60,6 +62,7 @@
     "husky": "9.1.7",
     "neostandard": "0.14.2",
     "nodemon": "3.1.10",
+    "prettier": "3.10.2",
     "vitest": "4.1.12"
   },
   "overrides": {
