@@ -1,6 +1,6 @@
 import * as events from '../mocks/events.js'
 
-export const singleEvents = {
+const singleEvents = {
   // Message events
   messageRequest: [events.messageRequest],
   messageValidationFailure: [events.messageValidationFailure],
@@ -27,7 +27,7 @@ export const singleEvents = {
   paymentAcknowledged: [events.paymentAcknowledged]
 }
 
-export const completeStreams = {
+const completeStreams = {
   /**
    * Message Happy Path: Message request → Sending → Delivered
    */
@@ -134,7 +134,7 @@ export const completeStreams = {
   ]
 }
 
-export const scenarios = {
+const scenarios = {
   single: singleEvents,
   streams: completeStreams
 }
