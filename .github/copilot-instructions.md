@@ -3,23 +3,24 @@
 ## Architecture
 
 The Farming Operation Data Store (FODS) service (formerly Farming Data Model (FDM)) is an event-driven Node.js application that:
+
 1. Polls an AWS SQS queue for CloudEvents, processes and validates them, and upserts aggregated data into MongoDB.
 2. Exposes a REST API (Hapi) to query the aggregated data.
 
 **Key layers (all in `src/`):**
 
-| Directory | Purpose |
-|---|---|
-| `events/` | Polling, consuming, parsing, validating, saving events |
-| `events/save/` | One file per event category (`message.js`, `payment.js`, etc.) — each handles upsert logic |
-| `events/save/pipeline.js` | Shared MongoDB update-pipeline builder for conditional/timestamped upserts |
-| `events/schemas/` | Joi schemas for each event category |
-| `events/types.js` | Maps CloudEvent `type` prefixes to internal categories |
-| `projections/` | MongoDB read projections / repository pattern per entity |
-| `routes/` | Hapi route handlers (thin, delegate to projections) |
-| `plugins/` | Hapi plugins: `auth.js`, `router.js`, `swagger.js`, `mongo-timeout.js` |
-| `config/config.js` | Convict-based config — all env vars defined here with validation |
-| `common/helpers/` | Shared utilities: logging, MongoDB connection, pagination, metrics, etc. |
+| Directory                 | Purpose                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| `events/`                 | Polling, consuming, parsing, validating, saving events                                     |
+| `events/save/`            | One file per event category (`message.js`, `payment.js`, etc.) — each handles upsert logic |
+| `events/save/pipeline.js` | Shared MongoDB update-pipeline builder for conditional/timestamped upserts                 |
+| `events/schemas/`         | Joi schemas for each event category                                                        |
+| `events/types.js`         | Maps CloudEvent `type` prefixes to internal categories                                     |
+| `projections/`            | MongoDB read projections / repository pattern per entity                                   |
+| `routes/`                 | Hapi route handlers (thin, delegate to projections)                                        |
+| `plugins/`                | Hapi plugins: `auth.js`, `router.js`, `swagger.js`, `mongo-timeout.js`                     |
+| `config/config.js`        | Convict-based config — all env vars defined here with validation                           |
+| `common/helpers/`         | Shared utilities: logging, MongoDB connection, pagination, metrics, etc.                   |
 
 ## Build and Test
 
