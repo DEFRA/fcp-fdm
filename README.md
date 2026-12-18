@@ -58,10 +58,11 @@ FODS subscribes to events across the FCP ecosystem via an AWS SQS queue. These e
   - [Accessing The Service](#accessing-the-service)
 - [Requirements](#requirements)
   - [Docker](#docker)
-  - [Local Development](#local-development)
-    - [Setup](#setup)
-    - [Development](#development)
-    - [Testing](#testing)
+- [Local Development](#local-development)
+  - [Setup](#setup)
+  - [Development](#development)
+  - [Code Quality Checks](#code-quality-checks)
+  - [Testing](#testing)
 - [Licence](#licence)
   - [About The Licence](#about-the-licence)
 
@@ -630,6 +631,13 @@ To run the application in `development` mode run:
 ```bash
 npm run docker:dev
 ```
+
+### Code quality checks
+
+After installing the development dependencies, run `npm run check` locally before opening a pull
+request. CI runs the same code quality checks.
+
+Run `npm run docker:test` separately to execute the Docker-based test suite.
 
 ### Testing
 
