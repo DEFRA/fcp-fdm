@@ -10,8 +10,8 @@
     "docker:build": "docker compose build",
     "docker:dev": "docker compose up",
     "git:pre-commit-hook": "npm run lint:fix",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "postinstall": "npm run setup:husky",
     "server:debug": "nodemon --inspect-brk --ext js,json --legacy-watch ./src",
     "server:watch": "nodemon --inspect --ext js,json --legacy-watch ./src",
@@ -55,10 +55,10 @@
   },
   "devDependencies": {
     "@vitest/coverage-v8": "4.1.12",
-    "eslint": "9.39.5",
+    "eslint": "10.16.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
-    "neostandard": "0.13.0",
+    "neostandard": "0.14.2",
     "nodemon": "3.1.10",
     "vitest": "4.1.12"
   },
