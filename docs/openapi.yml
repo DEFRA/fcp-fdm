@@ -47,7 +47,7 @@ paths:
                 success:
                   summary: Healthy service response
                   value:
-                    message: "success"
+                    message: 'success'
         '500':
           description: Service is unhealthy
           content:
@@ -59,8 +59,8 @@ paths:
                   summary: Service error response
                   value:
                     statusCode: 500
-                    error: "Internal Server Error"
-                    message: "Service temporarily unavailable"
+                    error: 'Internal Server Error'
+                    message: 'Service temporarily unavailable'
 
   /documentation:
     get:
@@ -90,7 +90,7 @@ paths:
       description: |
         Retrieve all messages with optional filtering by CRN (Customer Reference Number) 
         or SBI (Single Business Identifier). Content and event history can be optionally included.
-        
+
         **Authentication Required**: This endpoint requires a valid JWT Bearer token from Microsoft Entra ID 
         with appropriate security group membership.
       operationId: getMessages
@@ -103,7 +103,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - name: crn
           in: query
@@ -165,15 +165,15 @@ paths:
                   value:
                     data:
                       messages:
-                        - correlationId: "550e8400-e29b-41d4-a716-446655440000"
+                        - correlationId: '550e8400-e29b-41d4-a716-446655440000'
                           crn: 9234567890
                           sbi: 887654321
-                          status: "delivered"
-                          created: "2024-01-01T10:00:00.000Z"
-                          lastUpdated: "2024-01-01T10:05:00.000Z"
+                          status: 'delivered'
+                          created: '2024-01-01T10:00:00.000Z'
+                          lastUpdated: '2024-01-01T10:05:00.000Z'
                     links:
-                      self: "/api/v1/messages?page=1&pageSize=20"
-                      next: "/api/v1/messages?page=2&pageSize=20"
+                      self: '/api/v1/messages?page=1&pageSize=20'
+                      next: '/api/v1/messages?page=2&pageSize=20'
                       prev: null
                     meta:
                       page: 1
@@ -183,18 +183,18 @@ paths:
                   value:
                     data:
                       messages:
-                        - correlationId: "550e8400-e29b-41d4-a716-446655440000"
+                        - correlationId: '550e8400-e29b-41d4-a716-446655440000'
                           crn: 9234567890
                           sbi: 887654321
-                          recipient: "user@example.com"
-                          subject: "Application Status Update"
-                          body: "Your application has been processed successfully."
-                          status: "delivered"
-                          created: "2024-01-01T10:00:00.000Z"
-                          lastUpdated: "2024-01-01T10:05:00.000Z"
+                          recipient: 'user@example.com'
+                          subject: 'Application Status Update'
+                          body: 'Your application has been processed successfully.'
+                          status: 'delivered'
+                          created: '2024-01-01T10:00:00.000Z'
+                          lastUpdated: '2024-01-01T10:05:00.000Z'
                     links:
-                      self: "/api/v1/messages?page=1&pageSize=20"
-                      next: "/api/v1/messages?page=2&pageSize=20"
+                      self: '/api/v1/messages?page=1&pageSize=20'
+                      next: '/api/v1/messages?page=2&pageSize=20'
                       prev: null
                     meta:
                       page: 1
@@ -210,8 +210,8 @@ paths:
                   summary: Missing or invalid token
                   value:
                     statusCode: 401
-                    error: "Unauthorized"
-                    message: "Missing or invalid authentication token"
+                    error: 'Unauthorized'
+                    message: 'Missing or invalid authentication token'
         '403':
           description: Forbidden - Valid token but insufficient permissions
           content:
@@ -223,8 +223,8 @@ paths:
                   summary: Insufficient permissions
                   value:
                     statusCode: 403
-                    error: "Forbidden"
-                    message: "User does not have required security group membership"
+                    error: 'Forbidden'
+                    message: 'User does not have required security group membership'
 
   /api/v1/messages/{correlationId}:
     get:
@@ -234,7 +234,7 @@ paths:
       description: |
         Retrieve a specific message by its correlation ID. Content and event history 
         can be optionally included in the response.
-        
+
         **Authentication Required**: This endpoint requires a valid JWT Bearer token from Microsoft Entra ID 
         with appropriate security group membership.
       operationId: getMessageByCorrelationId
@@ -247,7 +247,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - name: correlationId
           in: path
@@ -256,7 +256,7 @@ paths:
           schema:
             type: string
             format: uuid
-            example: "550e8400-e29b-41d4-a716-446655440000"
+            example: '550e8400-e29b-41d4-a716-446655440000'
         - name: includeContent
           in: query
           description: Whether to include the recipient, subject and body content
@@ -284,27 +284,27 @@ paths:
                   value:
                     data:
                       message:
-                        correlationId: "550e8400-e29b-41d4-a716-446655440000"
+                        correlationId: '550e8400-e29b-41d4-a716-446655440000'
                         crn: 9234567890
                         sbi: 887654321
-                        status: "delivered"
-                        created: "2024-01-01T10:00:00.000Z"
-                        lastUpdated: "2024-01-01T10:05:00.000Z"
+                        status: 'delivered'
+                        created: '2024-01-01T10:00:00.000Z'
+                        lastUpdated: '2024-01-01T10:05:00.000Z'
                 withEvents:
                   summary: Message with event history
                   value:
                     data:
                       message:
-                        correlationId: "550e8400-e29b-41d4-a716-446655440000"
+                        correlationId: '550e8400-e29b-41d4-a716-446655440000'
                         crn: 9234567890
                         sbi: 887654321
-                        status: "delivered"
-                        created: "2024-01-01T10:00:00.000Z"
-                        lastUpdated: "2024-01-01T10:05:00.000Z"
+                        status: 'delivered'
+                        created: '2024-01-01T10:00:00.000Z'
+                        lastUpdated: '2024-01-01T10:05:00.000Z'
                         events:
-                          - type: "uk.gov.fcp.sfd.notification.received"
-                          - type: "uk.gov.fcp.sfd.notification.sending"
-                          - type: "uk.gov.fcp.sfd.notification.delivered"
+                          - type: 'uk.gov.fcp.sfd.notification.received'
+                          - type: 'uk.gov.fcp.sfd.notification.sending'
+                          - type: 'uk.gov.fcp.sfd.notification.delivered'
         '401':
           description: Unauthorized - Invalid or missing JWT token
           content:
@@ -316,8 +316,8 @@ paths:
                   summary: Missing or invalid token
                   value:
                     statusCode: 401
-                    error: "Unauthorized"
-                    message: "Missing or invalid authentication token"
+                    error: 'Unauthorized'
+                    message: 'Missing or invalid authentication token'
         '403':
           description: Forbidden - Valid token but insufficient permissions
           content:
@@ -329,8 +329,8 @@ paths:
                   summary: Insufficient permissions
                   value:
                     statusCode: 403
-                    error: "Forbidden"
-                    message: "User does not have required security group membership"
+                    error: 'Forbidden'
+                    message: 'User does not have required security group membership'
         '404':
           description: Message not found
           content:
@@ -341,7 +341,7 @@ paths:
                 notFound:
                   summary: Message not found
                   value:
-                    error: "Message not found with correlationId: 550e8400-e29b-41d4-a716-446655440000"
+                    error: 'Message not found with correlationId: 550e8400-e29b-41d4-a716-446655440000'
 
   /api/v1/documents:
     get:
@@ -351,7 +351,7 @@ paths:
       description: |
         Retrieve all documents with optional filtering by CRN (Customer Reference Number) 
         or SBI (Single Business Identifier). Event history can be optionally included.
-        
+
         **Authentication Required**: This endpoint requires a valid JWT Bearer token from Microsoft Entra ID 
         with appropriate security group membership.
       operationId: getDocuments
@@ -364,7 +364,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - name: crn
           in: query
@@ -419,15 +419,15 @@ paths:
                   value:
                     data:
                       documents:
-                        - fileId: "550e8400-e29b-41d4-a716-446655440000"
+                        - fileId: '550e8400-e29b-41d4-a716-446655440000'
                           crn: 9234567890
                           sbi: 887654321
-                          status: "validated"
-                          created: "2024-01-01T10:00:00.000Z"
-                          lastUpdated: "2024-01-01T10:05:00.000Z"
+                          status: 'validated'
+                          created: '2024-01-01T10:00:00.000Z'
+                          lastUpdated: '2024-01-01T10:05:00.000Z'
                     links:
-                      self: "/api/v1/documents?page=1&pageSize=20"
-                      next: "/api/v1/documents?page=2&pageSize=20"
+                      self: '/api/v1/documents?page=1&pageSize=20'
+                      next: '/api/v1/documents?page=2&pageSize=20'
                       prev: null
                     meta:
                       page: 1
@@ -443,8 +443,8 @@ paths:
                   summary: Missing or invalid token
                   value:
                     statusCode: 401
-                    error: "Unauthorized"
-                    message: "Missing or invalid authentication token"
+                    error: 'Unauthorized'
+                    message: 'Missing or invalid authentication token'
         '403':
           description: Forbidden - Valid token but insufficient permissions
           content:
@@ -456,8 +456,8 @@ paths:
                   summary: Insufficient permissions
                   value:
                     statusCode: 403
-                    error: "Forbidden"
-                    message: "User does not have required security group membership"
+                    error: 'Forbidden'
+                    message: 'User does not have required security group membership'
 
   /api/v1/documents/{fileId}:
     get:
@@ -467,7 +467,7 @@ paths:
       description: |
         Retrieve a specific document by its file ID. Event history and related CRM cases 
         can be optionally included in the response.
-        
+
         **Authentication Required**: This endpoint requires a valid JWT Bearer token from Microsoft Entra ID 
         with appropriate security group membership.
       operationId: getDocumentByFileId
@@ -480,7 +480,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - name: fileId
           in: path
@@ -489,7 +489,7 @@ paths:
           schema:
             type: string
             format: uuid
-            example: "550e8400-e29b-41d4-a716-446655440000"
+            example: '550e8400-e29b-41d4-a716-446655440000'
         - name: includeEvents
           in: query
           description: Whether to include the event history
@@ -510,53 +510,53 @@ paths:
                   value:
                     data:
                       document:
-                        fileId: "550e8400-e29b-41d4-a716-446655440000"
+                        fileId: '550e8400-e29b-41d4-a716-446655440000'
                         crn: 9234567890
                         sbi: 887654321
-                        status: "validated"
-                        created: "2024-01-01T10:00:00.000Z"
-                        lastUpdated: "2024-01-01T10:05:00.000Z"
+                        status: 'validated'
+                        created: '2024-01-01T10:00:00.000Z'
+                        lastUpdated: '2024-01-01T10:05:00.000Z'
                 withEvents:
                   summary: Document with event history
                   value:
                     data:
                       document:
-                        fileId: "550e8400-e29b-41d4-a716-446655440000"
+                        fileId: '550e8400-e29b-41d4-a716-446655440000'
                         crn: 9234567890
                         sbi: 887654321
-                        status: "validated"
-                        created: "2024-01-01T10:00:00.000Z"
-                        lastUpdated: "2024-01-01T10:05:00.000Z"
+                        status: 'validated'
+                        created: '2024-01-01T10:00:00.000Z'
+                        lastUpdated: '2024-01-01T10:05:00.000Z'
                         events:
-                          - type: "uk.gov.fcp.sfd.document.received"
-                          - type: "uk.gov.fcp.sfd.document.processing"
-                          - type: "uk.gov.fcp.sfd.document.validated"
+                          - type: 'uk.gov.fcp.sfd.document.received'
+                          - type: 'uk.gov.fcp.sfd.document.processing'
+                          - type: 'uk.gov.fcp.sfd.document.validated'
                 withCrmCases:
                   summary: Document with related CRM cases
                   value:
                     data:
                       document:
-                        fileId: "550e8400-e29b-41d4-a716-446655440000"
+                        fileId: '550e8400-e29b-41d4-a716-446655440000'
                         crn: 9234567890
                         sbi: 887654321
-                        status: "validated"
-                        created: "2024-01-01T10:00:00.000Z"
-                        lastUpdated: "2024-01-01T10:05:00.000Z"
+                        status: 'validated'
+                        created: '2024-01-01T10:00:00.000Z'
+                        lastUpdated: '2024-01-01T10:05:00.000Z'
                         crmCases:
-                          - caseId: "650e8400-e29b-41d4-a716-446655440000"
-                            fileId: "550e8400-e29b-41d4-a716-446655440000"
+                          - caseId: '650e8400-e29b-41d4-a716-446655440000'
+                            fileId: '550e8400-e29b-41d4-a716-446655440000'
                             crn: 9234567890
                             sbi: 887654321
-                            status: "open"
-                            created: "2024-01-01T10:10:00.000Z"
-                            lastUpdated: "2024-01-01T10:15:00.000Z"
-                          - caseId: "750e8400-e29b-41d4-a716-446655440000"
-                            fileId: "550e8400-e29b-41d4-a716-446655440000"
+                            status: 'open'
+                            created: '2024-01-01T10:10:00.000Z'
+                            lastUpdated: '2024-01-01T10:15:00.000Z'
+                          - caseId: '750e8400-e29b-41d4-a716-446655440000'
+                            fileId: '550e8400-e29b-41d4-a716-446655440000'
                             crn: 9234567890
                             sbi: 887654321
-                            status: "in-progress"
-                            created: "2024-01-01T10:20:00.000Z"
-                            lastUpdated: "2024-01-01T10:25:00.000Z"
+                            status: 'in-progress'
+                            created: '2024-01-01T10:20:00.000Z'
+                            lastUpdated: '2024-01-01T10:25:00.000Z'
         '401':
           description: Unauthorized - Invalid or missing JWT token
           content:
@@ -568,8 +568,8 @@ paths:
                   summary: Missing or invalid token
                   value:
                     statusCode: 401
-                    error: "Unauthorized"
-                    message: "Missing or invalid authentication token"
+                    error: 'Unauthorized'
+                    message: 'Missing or invalid authentication token'
         '403':
           description: Forbidden - Valid token but insufficient permissions
           content:
@@ -581,8 +581,8 @@ paths:
                   summary: Insufficient permissions
                   value:
                     statusCode: 403
-                    error: "Forbidden"
-                    message: "User does not have required security group membership"
+                    error: 'Forbidden'
+                    message: 'User does not have required security group membership'
         '404':
           description: Document not found
           content:
@@ -593,7 +593,7 @@ paths:
                 notFound:
                   summary: Document not found
                   value:
-                    error: "Document not found with fileId: 550e8400-e29b-41d4-a716-446655440000"
+                    error: 'Document not found with fileId: 550e8400-e29b-41d4-a716-446655440000'
 
   /api/v1/crm:
     get:
@@ -603,7 +603,7 @@ paths:
       description: |
         Retrieve all CRM cases with optional filtering by CRN (Customer Reference Number) 
         or SBI (Single Business Identifier). Event history can be optionally included.
-        
+
         **Authentication Required**: This endpoint requires a valid JWT Bearer token from Microsoft Entra ID 
         with appropriate security group membership.
       operationId: getCrmCases
@@ -616,7 +616,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - name: crn
           in: query
@@ -671,15 +671,15 @@ paths:
                   value:
                     data:
                       crmCases:
-                        - caseId: "550e8400-e29b-41d4-a716-446655440000"
+                        - caseId: '550e8400-e29b-41d4-a716-446655440000'
                           crn: 9234567890
                           sbi: 887654321
-                          status: "open"
-                          created: "2024-01-01T10:00:00.000Z"
-                          lastUpdated: "2024-01-01T10:05:00.000Z"
+                          status: 'open'
+                          created: '2024-01-01T10:00:00.000Z'
+                          lastUpdated: '2024-01-01T10:05:00.000Z'
                     links:
-                      self: "/api/v1/crm?page=1&pageSize=20"
-                      next: "/api/v1/crm?page=2&pageSize=20"
+                      self: '/api/v1/crm?page=1&pageSize=20'
+                      next: '/api/v1/crm?page=2&pageSize=20'
                       prev: null
                     meta:
                       page: 1
@@ -695,8 +695,8 @@ paths:
                   summary: Missing or invalid token
                   value:
                     statusCode: 401
-                    error: "Unauthorized"
-                    message: "Missing or invalid authentication token"
+                    error: 'Unauthorized'
+                    message: 'Missing or invalid authentication token'
         '403':
           description: Forbidden - Valid token but insufficient permissions
           content:
@@ -708,8 +708,8 @@ paths:
                   summary: Insufficient permissions
                   value:
                     statusCode: 403
-                    error: "Forbidden"
-                    message: "User does not have required security group membership"
+                    error: 'Forbidden'
+                    message: 'User does not have required security group membership'
 
   /api/v1/crm/{caseId}:
     get:
@@ -719,7 +719,7 @@ paths:
       description: |
         Retrieve a specific CRM case by its case ID. Event history can be optionally 
         included in the response.
-        
+
         **Authentication Required**: This endpoint requires a valid JWT Bearer token from Microsoft Entra ID 
         with appropriate security group membership.
       operationId: getCrmByCaseId
@@ -732,7 +732,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - name: caseId
           in: path
@@ -741,7 +741,7 @@ paths:
           schema:
             type: string
             format: uuid
-            example: "550e8400-e29b-41d4-a716-446655440000"
+            example: '550e8400-e29b-41d4-a716-446655440000'
         - name: includeEvents
           in: query
           description: Whether to include the event history
@@ -762,26 +762,26 @@ paths:
                   value:
                     data:
                       crmCase:
-                        caseId: "550e8400-e29b-41d4-a716-446655440000"
+                        caseId: '550e8400-e29b-41d4-a716-446655440000'
                         crn: 9234567890
                         sbi: 887654321
-                        status: "open"
-                        created: "2024-01-01T10:00:00.000Z"
-                        lastUpdated: "2024-01-01T10:05:00.000Z"
+                        status: 'open'
+                        created: '2024-01-01T10:00:00.000Z'
+                        lastUpdated: '2024-01-01T10:05:00.000Z'
                 withEvents:
                   summary: CRM case with event history
                   value:
                     data:
                       crmCase:
-                        caseId: "550e8400-e29b-41d4-a716-446655440000"
+                        caseId: '550e8400-e29b-41d4-a716-446655440000'
                         crn: 9234567890
                         sbi: 887654321
-                        status: "open"
-                        created: "2024-01-01T10:00:00.000Z"
-                        lastUpdated: "2024-01-01T10:05:00.000Z"
+                        status: 'open'
+                        created: '2024-01-01T10:00:00.000Z'
+                        lastUpdated: '2024-01-01T10:05:00.000Z'
                         events:
-                          - type: "uk.gov.fcp.sfd.crm.case.created"
-                          - type: "uk.gov.fcp.sfd.crm.case.updated"
+                          - type: 'uk.gov.fcp.sfd.crm.case.created'
+                          - type: 'uk.gov.fcp.sfd.crm.case.updated'
         '401':
           description: Unauthorized - Invalid or missing JWT token
           content:
@@ -793,8 +793,8 @@ paths:
                   summary: Missing or invalid token
                   value:
                     statusCode: 401
-                    error: "Unauthorized"
-                    message: "Missing or invalid authentication token"
+                    error: 'Unauthorized'
+                    message: 'Missing or invalid authentication token'
         '403':
           description: Forbidden - Valid token but insufficient permissions
           content:
@@ -806,8 +806,8 @@ paths:
                   summary: Insufficient permissions
                   value:
                     statusCode: 403
-                    error: "Forbidden"
-                    message: "User does not have required security group membership"
+                    error: 'Forbidden'
+                    message: 'User does not have required security group membership'
         '404':
           description: CRM case not found
           content:
@@ -818,7 +818,7 @@ paths:
                 notFound:
                   summary: CRM case not found
                   value:
-                    error: "CRM case not found with caseId: 550e8400-e29b-41d4-a716-446655440000"
+                    error: 'CRM case not found with caseId: 550e8400-e29b-41d4-a716-446655440000'
 
   /api/v1/payments:
     get:
@@ -829,7 +829,7 @@ paths:
         Retrieve all payments with optional filtering by FRN (Farm Reference Number), 
         SBI (Single Business Identifier), schemeId, scheme, vendor, or trader. 
         Event history can be optionally included.
-        
+
         **Authentication Required**: This endpoint requires a valid JWT Bearer token from Microsoft Entra ID 
         with appropriate security group membership.
       operationId: getPayments
@@ -842,7 +842,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - name: frn
           in: query
@@ -871,21 +871,21 @@ paths:
           required: false
           schema:
             type: string
-            example: "BPS"
+            example: 'BPS'
         - name: vendor
           in: query
           description: Filter payments by vendor
           required: false
           schema:
             type: string
-            example: "VENDOR-001"
+            example: 'VENDOR-001'
         - name: trader
           in: query
           description: Filter payments by trader
           required: false
           schema:
             type: string
-            example: "TRADER-001"
+            example: 'TRADER-001'
         - name: includeEvents
           in: query
           description: Whether to include the event history
@@ -925,28 +925,28 @@ paths:
                   value:
                     data:
                       payments:
-                        - correlationId: "550e8400-e29b-41d4-a716-446655440000"
+                        - correlationId: '550e8400-e29b-41d4-a716-446655440000'
                           frn: 9234567890
                           sbi: 887654321
                           schemeId: 12345
-                          vendor: "VENDOR-001"
-                          trader: "TRADER-001"
-                          invoiceNumber: "INV-2024-001"
+                          vendor: 'VENDOR-001'
+                          trader: 'TRADER-001'
+                          invoiceNumber: 'INV-2024-001'
                           paymentRequests:
-                            - invoiceNumber: "INV-2024-001"
+                            - invoiceNumber: 'INV-2024-001'
                               value: 150000
                               invoiceLines:
-                                - description: "Payment for scheme activity"
+                                - description: 'Payment for scheme activity'
                                   value: 150000
-                                  schemeCode: "80001"
-                                  fundCode: "DRD10"
-                              time: "2024-01-01T10:00:00.000Z"
-                          status: "processed"
-                          created: "2024-01-01T10:00:00.000Z"
-                          lastUpdated: "2024-01-01T10:05:00.000Z"
+                                  schemeCode: '80001'
+                                  fundCode: 'DRD10'
+                              time: '2024-01-01T10:00:00.000Z'
+                          status: 'processed'
+                          created: '2024-01-01T10:00:00.000Z'
+                          lastUpdated: '2024-01-01T10:05:00.000Z'
                     links:
-                      self: "/api/v1/payments?page=1&pageSize=20"
-                      next: "/api/v1/payments?page=2&pageSize=20"
+                      self: '/api/v1/payments?page=1&pageSize=20'
+                      next: '/api/v1/payments?page=2&pageSize=20'
                       prev: null
                     meta:
                       page: 1
@@ -962,8 +962,8 @@ paths:
                   summary: Missing or invalid token
                   value:
                     statusCode: 401
-                    error: "Unauthorized"
-                    message: "Missing or invalid authentication token"
+                    error: 'Unauthorized'
+                    message: 'Missing or invalid authentication token'
         '403':
           description: Forbidden - Valid token but insufficient permissions
           content:
@@ -975,8 +975,8 @@ paths:
                   summary: Insufficient permissions
                   value:
                     statusCode: 403
-                    error: "Forbidden"
-                    message: "User does not have required security group membership"
+                    error: 'Forbidden'
+                    message: 'User does not have required security group membership'
 
   /api/v1/payments/{correlationId}:
     get:
@@ -986,7 +986,7 @@ paths:
       description: |
         Retrieve a specific payment by its correlation ID. Event history can be optionally 
         included in the response.
-        
+
         **Authentication Required**: This endpoint requires a valid JWT Bearer token from Microsoft Entra ID 
         with appropriate security group membership.
       operationId: getPaymentByCorrelationId
@@ -999,7 +999,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - name: correlationId
           in: path
@@ -1008,7 +1008,7 @@ paths:
           schema:
             type: string
             format: uuid
-            example: "550e8400-e29b-41d4-a716-446655440000"
+            example: '550e8400-e29b-41d4-a716-446655440000'
         - name: includeEvents
           in: query
           description: Whether to include the event history
@@ -1029,52 +1029,52 @@ paths:
                   value:
                     data:
                       payment:
-                        correlationId: "550e8400-e29b-41d4-a716-446655440000"
+                        correlationId: '550e8400-e29b-41d4-a716-446655440000'
                         frn: 9234567890
                         sbi: 887654321
                         schemeId: 12345
-                        vendor: "VENDOR-001"
-                        trader: "TRADER-001"
-                        invoiceNumber: "INV-2024-001"
+                        vendor: 'VENDOR-001'
+                        trader: 'TRADER-001'
+                        invoiceNumber: 'INV-2024-001'
                         paymentRequests:
-                          - invoiceNumber: "INV-2024-001"
+                          - invoiceNumber: 'INV-2024-001'
                             value: 150000
                             invoiceLines:
-                              - description: "Payment for scheme activity"
+                              - description: 'Payment for scheme activity'
                                 value: 150000
-                                schemeCode: "80001"
-                                fundCode: "DRD10"
-                            time: "2024-01-01T10:00:00.000Z"
-                        status: "processed"
-                        created: "2024-01-01T10:00:00.000Z"
-                        lastUpdated: "2024-01-01T10:05:00.000Z"
+                                schemeCode: '80001'
+                                fundCode: 'DRD10'
+                            time: '2024-01-01T10:00:00.000Z'
+                        status: 'processed'
+                        created: '2024-01-01T10:00:00.000Z'
+                        lastUpdated: '2024-01-01T10:05:00.000Z'
                 withEvents:
                   summary: Payment with event history
                   value:
                     data:
                       payment:
-                        correlationId: "550e8400-e29b-41d4-a716-446655440000"
+                        correlationId: '550e8400-e29b-41d4-a716-446655440000'
                         frn: 9234567890
                         sbi: 887654321
                         schemeId: 12345
-                        vendor: "VENDOR-001"
-                        trader: "TRADER-001"
-                        invoiceNumber: "INV-2024-001"
+                        vendor: 'VENDOR-001'
+                        trader: 'TRADER-001'
+                        invoiceNumber: 'INV-2024-001'
                         paymentRequests:
-                          - invoiceNumber: "INV-2024-001"
+                          - invoiceNumber: 'INV-2024-001'
                             value: 150000
                             invoiceLines:
-                              - description: "Payment for scheme activity"
+                              - description: 'Payment for scheme activity'
                                 value: 150000
-                                schemeCode: "80001"
-                                fundCode: "DRD10"
-                            time: "2024-01-01T10:00:00.000Z"
-                        status: "processed"
-                        created: "2024-01-01T10:00:00.000Z"
-                        lastUpdated: "2024-01-01T10:05:00.000Z"
+                                schemeCode: '80001'
+                                fundCode: 'DRD10'
+                            time: '2024-01-01T10:00:00.000Z'
+                        status: 'processed'
+                        created: '2024-01-01T10:00:00.000Z'
+                        lastUpdated: '2024-01-01T10:05:00.000Z'
                         events:
-                          - type: "uk.gov.fcp.payment.received"
-                          - type: "uk.gov.fcp.payment.processed"
+                          - type: 'uk.gov.fcp.payment.received'
+                          - type: 'uk.gov.fcp.payment.processed'
         '401':
           description: Unauthorized - Invalid or missing JWT token
           content:
@@ -1086,8 +1086,8 @@ paths:
                   summary: Missing or invalid token
                   value:
                     statusCode: 401
-                    error: "Unauthorized"
-                    message: "Missing or invalid authentication token"
+                    error: 'Unauthorized'
+                    message: 'Missing or invalid authentication token'
         '403':
           description: Forbidden - Valid token but insufficient permissions
           content:
@@ -1099,8 +1099,8 @@ paths:
                   summary: Insufficient permissions
                   value:
                     statusCode: 403
-                    error: "Forbidden"
-                    message: "User does not have required security group membership"
+                    error: 'Forbidden'
+                    message: 'User does not have required security group membership'
         '404':
           description: Payment not found
           content:
@@ -1111,7 +1111,7 @@ paths:
                 notFound:
                   summary: Payment not found
                   value:
-                    error: "Payment not found with correlationId: 550e8400-e29b-41d4-a716-446655440000"
+                    error: 'Payment not found with correlationId: 550e8400-e29b-41d4-a716-446655440000'
 
 tags:
   - name: Health
@@ -1135,10 +1135,10 @@ components:
         message:
           type: string
           description: Health status message
-          example: "success"
+          example: 'success'
       required:
         - message
-    
+
     ErrorResponse:
       type: object
       properties:
@@ -1149,11 +1149,11 @@ components:
         error:
           type: string
           description: Error type
-          example: "Internal Server Error"
+          example: 'Internal Server Error'
         message:
           type: string
           description: Error message
-          example: "Service temporarily unavailable"
+          example: 'Service temporarily unavailable'
       required:
         - statusCode
         - error
@@ -1166,7 +1166,7 @@ components:
           type: string
           format: uuid
           description: Unique correlation identifier for the message
-          example: "550e8400-e29b-41d4-a716-446655440000"
+          example: '550e8400-e29b-41d4-a716-446655440000'
         crn:
           type: integer
           description: Customer Reference Number
@@ -1179,38 +1179,38 @@ components:
           type: string
           description: Current status of the message
           enum:
-            - "received"
-            - "failure.validation"
-            - "sending"
-            - "delivered"
-            - "failure.provider"
-            - "failure.internal"
-            - "retry"
-            - "retry.expired"
-          example: "delivered"
+            - 'received'
+            - 'failure.validation'
+            - 'sending'
+            - 'delivered'
+            - 'failure.provider'
+            - 'failure.internal'
+            - 'retry'
+            - 'retry.expired'
+          example: 'delivered'
         created:
           type: string
           format: date-time
           description: When the message was first created
-          example: "2024-01-01T10:00:00.000Z"
+          example: '2024-01-01T10:00:00.000Z'
         lastUpdated:
           type: string
           format: date-time
           description: When the message was last updated
-          example: "2024-01-01T10:05:00.000Z"
+          example: '2024-01-01T10:05:00.000Z'
         recipient:
           type: string
           format: email
           description: Email address of the message recipient (included when includeContent=true)
-          example: "user@example.com"
+          example: 'user@example.com'
         subject:
           type: string
           description: Subject line of the message (included when includeContent=true)
-          example: "Application Status Update"
+          example: 'Application Status Update'
         body:
           type: string
           description: Body content of the message (included when includeContent=true)
-          example: "Your application has been processed successfully."
+          example: 'Your application has been processed successfully.'
         events:
           type: array
           description: Event history for this message (included when includeEvents=true)
@@ -1230,7 +1230,7 @@ components:
         type:
           type: string
           description: CloudEvent type indicating the event category
-          example: "uk.gov.fcp.sfd.notification.received"
+          example: 'uk.gov.fcp.sfd.notification.received'
       required:
         - type
 
@@ -1306,7 +1306,7 @@ components:
           type: string
           format: uuid
           description: Unique file identifier for the document
-          example: "550e8400-e29b-41d4-a716-446655440000"
+          example: '550e8400-e29b-41d4-a716-446655440000'
         crn:
           type: integer
           description: Customer Reference Number
@@ -1319,21 +1319,21 @@ components:
           type: string
           description: Current status of the document
           enum:
-            - "received"
-            - "processing"
-            - "validated"
-            - "rejected"
-          example: "validated"
+            - 'received'
+            - 'processing'
+            - 'validated'
+            - 'rejected'
+          example: 'validated'
         created:
           type: string
           format: date-time
           description: When the document was first created
-          example: "2024-01-01T10:00:00.000Z"
+          example: '2024-01-01T10:00:00.000Z'
         lastUpdated:
           type: string
           format: date-time
           description: When the document was last updated
-          example: "2024-01-01T10:05:00.000Z"
+          example: '2024-01-01T10:05:00.000Z'
         events:
           type: array
           description: Event history for this document (included when includeEvents=true)
@@ -1424,7 +1424,7 @@ components:
           type: string
           format: uuid
           description: Unique case identifier for the CRM case
-          example: "550e8400-e29b-41d4-a716-446655440000"
+          example: '550e8400-e29b-41d4-a716-446655440000'
         crn:
           type: integer
           description: Customer Reference Number
@@ -1436,23 +1436,23 @@ components:
         caseType:
           type: string
           description: Type of CRM case
-          example: "DOCUMENT_UPLOAD"
+          example: 'DOCUMENT_UPLOAD'
         status:
           type: string
           description: Current status of the CRM case
           enum:
-            - "open"
-            - "in-progress"
-            - "resolved"
-            - "closed"
-          example: "open"
+            - 'open'
+            - 'in-progress'
+            - 'resolved'
+            - 'closed'
+          example: 'open'
         fileIds:
           type: array
           description: Array of file IDs extracted from online submission activities for efficient querying
           items:
             type: string
             format: uuid
-          example: ["file-123", "file-456"]
+          example: ['file-123', 'file-456']
         onlineSubmissionActivities:
           type: array
           description: List of online submission (OLS) activities associated with the case
@@ -1475,12 +1475,12 @@ components:
           type: string
           format: date-time
           description: When the CRM case was first created
-          example: "2024-01-01T10:00:00.000Z"
+          example: '2024-01-01T10:00:00.000Z'
         lastUpdated:
           type: string
           format: date-time
           description: When the CRM case was last updated
-          example: "2024-01-01T10:05:00.000Z"
+          example: '2024-01-01T10:05:00.000Z'
         events:
           type: array
           description: Event history for this CRM case (included when includeEvents=true)
@@ -1566,7 +1566,7 @@ components:
           type: string
           format: uuid
           description: Unique correlation identifier for the payment
-          example: "550e8400-e29b-41d4-a716-446655440000"
+          example: '550e8400-e29b-41d4-a716-446655440000'
         frn:
           type: integer
           description: Farm Reference Number
@@ -1582,15 +1582,15 @@ components:
         vendor:
           type: string
           description: Vendor identifier
-          example: "VENDOR-001"
+          example: 'VENDOR-001'
         trader:
           type: string
           description: Trader identifier
-          example: "TRADER-001"
+          example: 'TRADER-001'
         invoiceNumber:
           type: string
           description: Invoice number for the payment
-          example: "INV-2024-001"
+          example: 'INV-2024-001'
         paymentRequests:
           type: array
           description: Array of payment requests associated with this payment, containing detailed invoice information
@@ -1600,7 +1600,7 @@ components:
               invoiceNumber:
                 type: string
                 description: Invoice number for this payment request
-                example: "INV-2024-001"
+                example: 'INV-2024-001'
               value:
                 type: integer
                 description: Payment value in pence
@@ -1614,7 +1614,7 @@ components:
                     description:
                       type: string
                       description: Description of the invoice line item
-                      example: "Payment for scheme activity"
+                      example: 'Payment for scheme activity'
                     value:
                       type: integer
                       description: Line item value in pence
@@ -1622,11 +1622,11 @@ components:
                     schemeCode:
                       type: string
                       description: Code identifying the scheme
-                      example: "80001"
+                      example: '80001'
                     fundCode:
                       type: string
                       description: Funding code
-                      example: "DRD10"
+                      example: 'DRD10'
                     convergence:
                       type: boolean
                       description: Whether this is a convergence payment
@@ -1634,7 +1634,7 @@ components:
                     deliveryBody:
                       type: string
                       description: Delivery body code
-                      example: "RP00"
+                      example: 'RP00'
                     marketingYear:
                       type: integer
                       description: Marketing year for the payment
@@ -1643,21 +1643,21 @@ components:
                 type: string
                 format: date-time
                 description: When this payment request was received
-                example: "2024-01-01T10:00:00.000Z"
+                example: '2024-01-01T10:00:00.000Z'
         status:
           type: string
           description: Current status of the payment
-          example: "processed"
+          example: 'processed'
         created:
           type: string
           format: date-time
           description: When the payment was first created
-          example: "2024-01-01T10:00:00.000Z"
+          example: '2024-01-01T10:00:00.000Z'
         lastUpdated:
           type: string
           format: date-time
           description: When the payment was last updated
-          example: "2024-01-01T10:05:00.000Z"
+          example: '2024-01-01T10:05:00.000Z'
         events:
           type: array
           description: Event history for this payment (included when includeEvents=true)
@@ -1743,14 +1743,14 @@ components:
       bearerFormat: JWT
       description: |
         JWT Bearer token authentication using Microsoft Entra ID.
-        
+
         **Token Requirements:**
         - Valid JWT token from Microsoft Entra ID
         - Token must include security groups in claims
         - User must be member of authorized security groups
-        
+
         **Header Format:** `Authorization: Bearer <jwt-token>`
-        
+
         **Example Usage:**
         ```
         Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...
