@@ -41,7 +41,7 @@
     "@hapi/boom": "10.0.1",
     "@hapi/hapi": "21.4.9",
     "@hapi/inert": "7.1.1",
-    "@hapi/jwt": "3.2.1",
+    "@hapi/jwt": "3.2.5",
     "@hapi/vision": "7.0.3",
     "@hapi/wreck": "18.1.2",
     "apiv": "1.4.1",
