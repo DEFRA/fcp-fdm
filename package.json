@@ -39,9 +39,9 @@
     "@defra/hapi-tracing": "1.22.0",
     "@elastic/ecs-pino-format": "1.5.0",
     "@hapi/boom": "10.0.1",
-    "@hapi/hapi": "21.4.9",
+    "@hapi/hapi": "21.4.14",
     "@hapi/inert": "7.1.1",
-    "@hapi/jwt": "3.2.1",
+    "@hapi/jwt": "3.2.5",
     "@hapi/vision": "7.0.3",
     "@hapi/wreck": "18.1.2",
     "apiv": "1.4.1",
@@ -52,12 +52,12 @@
     "hapi-pulse": "4.0.0",
     "hapi-swagger": "17.3.2",
     "joi": "17.13.9",
-    "mongodb": "7.9.0",
+    "mongodb": "7.10.0",
     "pino": "10.0.0",
     "pino-pretty": "13.0.0"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
     "eslint": "10.16.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
@@ -66,7 +66,7 @@
     "neostandard": "0.14.2",
     "nodemon": "3.1.10",
     "prettier": "3.10.2",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   },
   "overrides": {
     "hapi-pulse": {
