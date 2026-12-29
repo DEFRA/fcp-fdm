@@ -10,6 +10,12 @@ on:
       - reopened
       - synchronize
       - ready_for_review
+  merge_group:
+    branches:
+      - main
+      - minimal
+    types:
+      - checks_requested
 
 jobs:
   pr-validator:
@@ -24,6 +30,9 @@ jobs:
 
       - name: Check for real-looking CRNs and SBIs
         uses: DEFRA/fcp-sfd-core/.github/actions/check-synthetic-ids@95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939 # main
+        with:
+          # Empty for pull requests, where the action works out the base itself
+          base: ${{ github.event.merge_group.base_sha }}
 
       - name: Dependency Review
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
@@ -66,7 +75,7 @@ jobs:
           exit $?
 
       - name: SonarQube Cloud Scan
-        if: github.actor != 'dependabot[bot]'
+        if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
         uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
